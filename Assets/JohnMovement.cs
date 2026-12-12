@@ -29,6 +29,9 @@ public class JohnMovement : MonoBehaviour
     private bool estabaEnSuelo;
     private bool deteccionInicializada;
 
+    public bool EnSuelo { get; private set; }
+    public bool EnMovimiento => Mathf.Abs(cuerpo.linearVelocity.x) > 0.01f;
+
     private void Awake()
     {
         cuerpo = GetComponent<Rigidbody2D>();
@@ -92,7 +95,8 @@ public class JohnMovement : MonoBehaviour
         deteccionInicializada = true;
 
         // Saltar únicamente desde el suelo.
-        if (saltoSolicitado && enSuelo)
+        bool comenzoSalto = saltoSolicitado && enSuelo;
+        if (comenzoSalto)
         {
             nuevaVelocidad.y = velocidadSalto;
 
@@ -100,6 +104,7 @@ public class JohnMovement : MonoBehaviour
         }
 
         saltoSolicitado = false;
+        EnSuelo = enSuelo && !comenzoSalto;
         cuerpo.linearVelocity = nuevaVelocidad;
     }
 

@@ -181,3 +181,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   velocidad: 14
   tiempoVida: 3
+  efectoImpacto: {fileID: 6330892346318218720, guid: dfa9888e65c6a894a84e1666857e458b, type: 3}

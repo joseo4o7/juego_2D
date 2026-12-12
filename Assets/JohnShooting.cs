@@ -13,12 +13,14 @@ public class JohnShooting : MonoBehaviour
     [SerializeField] private AudioClip sonidoDisparo;
 
     private AudioSource fuenteAudio;
+    private JohnAnimation animacion;
     private float proximoDisparo;
     private Vector3 posicionOriginal;
 
     private void Awake()
     {
         fuenteAudio = GetComponent<AudioSource>();
+        animacion = GetComponent<JohnAnimation>();
 
         if (firePoint != null)
         {
@@ -61,6 +63,10 @@ public class JohnShooting : MonoBehaviour
         );
 
         bala.Lanzar(direccion);
+        if (animacion != null)
+        {
+            animacion.RegistrarDisparo();
+        }
 
         if (fuenteAudio != null && sonidoDisparo != null)
         {
